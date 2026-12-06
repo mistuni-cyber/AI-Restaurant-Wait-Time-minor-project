@@ -893,9 +893,8 @@
     <!-- DYNAMIC RESTAURANT DATA FOR MAP -->
     <!-- ================================================= -->
 
-    <script>
-
-        window.liveRestaurantData = [
+    <script type="application/json" id="live-restaurant-data">
+        [
 
             {% for item in restaurants %}
 
@@ -947,6 +946,12 @@
 
         ];
 
+    </script>
+
+    <script>
+        window.liveRestaurantData = JSON.parse(
+            document.getElementById("live-restaurant-data").textContent
+        );
     </script>
 
 
